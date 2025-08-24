@@ -1,0 +1,165 @@
+/* Robot Eliminador estilo cyberpunk */
+.robot-eliminador {
+  width: 120px;
+  height: 200px;
+  background: #111;
+  border: 2px solid rgb(255, 0, 0);
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgb(255, 0, 0), inset 0 0 10px rgb(255, 0, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  animation: vibrar 1.5s infinite alternate;
+}
+
+/* Cabeza con casco */
+.robot-eliminador .head {
+  width: 100px;
+  height: 60px;
+  background: #222;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.robot-eliminador .head .helmet {
+  width: 90px;
+  height: 15px;
+  background: linear-gradient(rgb(255, 0, 0),rgba(255, 0, 0, 0.333));
+  border-radius: 5px;
+  margin-top: 5px;
+}
+.robot-eliminador .head .eyes {
+  display: flex;
+  justify-content: space-between;
+  width: 70px;
+  margin-top: 5px;
+}
+.robot-eliminador .head .eye {
+  width: 20px;
+  height: 15px;
+  background: #000;
+  border: 1px solid rgb(255, 0, 0);
+  border-radius: 5px;
+  position: relative;
+}
+.robot-eliminador .head .eye .visor {
+  width: 8px;
+  height: 8px;
+  background: rgb(255, 0, 0);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: parpadeoVisor 2s infinite;
+}
+.robot-eliminador .head .mouth {
+  width: 50px;
+  height: 5px;
+  background: rgb(255, 0, 0);
+  margin-top: 5px;
+  border-radius: 2px;
+}
+
+/* Cuerpo */
+.robot-eliminador .body {
+  width: 100px;
+  height: 100px;
+  background: #111;
+  margin-top: 5px;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.robot-eliminador .body .armor-chest {
+  width: 80px;
+  height: 60px;
+  background: linear-gradient(45deg,rgb(0, 0, 0),#f00);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgb(255, 0, 0) inset;
+}
+.robot-eliminador .body .power-core {
+  width: 15px;
+  height: 15px;
+  background: rgb(255, 0, 0);
+  border-radius: 50%;
+  position: absolute;
+  top: 20px;
+  animation: pulsoCoreEl 1s infinite alternate;
+}
+
+/* Brazos */
+.robot-eliminador .arms {
+  width: 120px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -20px;
+}
+.robot-eliminador .arms .arm {
+  width: 20px;
+  height: 60px;
+  background: #222;
+  border: 1px solid rgb(255, 0, 0);
+  border-radius: 10px;
+  position: relative;
+}
+.robot-eliminador .arms .arm .eliminador-cannon {
+  width: 5px;
+  height: 50px;
+  background: rgb(255, 0, 0);
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  opacity: 0.8;
+  animation: cannonMover 0.5s ease infinite alternate;
+}
+.robot-eliminador .arms .arm .shield {
+  width: 15px;
+  height: 40px;
+  background: rgba(255, 0, 0, 0.3);
+  border-radius: 5px;
+  position: absolute;
+  top: 10px;
+  left: -5px;
+}
+
+/* Piernas */
+.robot-eliminador .legs {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -10px;
+}
+.robot-eliminador .legs .leg {
+  width: 25px;
+  height: 60px;
+  background: #222;
+  border-radius: 8px;
+  border: 1px solid rgb(255, 0, 81);
+}
+
+/* Animaciones */
+@keyframes parpadeoVisor {
+  0%,50%,100% { transform: translate(-50%, -50%) scaleY(1); }
+  25%,75% { transform: translate(-50%, -50%) scaleY(0.1); }
+}
+@keyframes pulsoCoreEl {
+  0% { box-shadow: 0 0 5px rgb(255, 0, 0); }
+  100% { box-shadow: 0 0 20px rgb(255, 0, 0); }
+}
+@keyframes cannonMover {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(-15deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+@keyframes vibrar {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-2px) rotate(1deg); }
+}

@@ -1,0 +1,170 @@
+/* Robot Tachador estilo cyberpunk */
+.robot-tachador {
+  width: 120px;
+  height: 200px;
+  background: #111;
+  border: 2px solid rgb(0, 255, 17);
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgb(0, 255, 17), inset 0 0 10px rgb(0, 255, 17);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  animation: vibrar 1.5s infinite alternate;
+}
+
+/* Cabeza */
+.robot-tachador .head {
+  width: 100px;
+  height: 60px;
+  background: #222;
+  border-radius: 10px;
+  position: relative;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Cabello/crest */
+.robot-tachador .head .hair {
+  width: 60px;
+  height: 10px;
+  background: linear-gradient(rgb(0, 255, 51),rgba(0, 55, 6, 0.333));
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+/* Ojos con pupilas animadas */
+.robot-tachador .head .eyes {
+  display: flex;
+  justify-content: space-between;
+  width: 70px;
+  margin-top: 5px;
+}
+.robot-tachador .head .eye {
+  width: 20px;
+  height: 15px;
+  background: #000;
+  border: 1px solid rgb(0, 255, 17);
+  border-radius: 5px;
+  position: relative;
+}
+.robot-tachador .head .eye .pupil {
+  width: 8px;
+  height: 8px;
+  background: rgb(0, 255, 17);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: parpadeo 2s infinite;
+}
+
+/* Boca */
+.robot-tachador .head .mouth {
+  width: 50px;
+  height: 5px;
+  background: rgb(0, 255, 17);
+  margin-top: 5px;
+  border-radius: 2px;
+}
+
+/* Cuerpo */
+.robot-tachador .body {
+  width: 100px;
+  height: 100px;
+  background: #111;
+  margin-top: 5px;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Armadura de pecho */
+.robot-tachador .body .armor-chest {
+  width: 80px;
+  height: 60px;
+  background: linear-gradient(45deg,rgb(0, 255, 17),rgb(0, 92, 0));
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgb(0, 255, 17) inset;
+}
+
+/* Núcleo de energía */
+.robot-tachador .body .neon-core {
+  width: 15px;
+  height: 15px;
+  background: rgb(0, 255, 17);
+  border-radius: 50%;
+  position: absolute;
+  top: 20px;
+  animation: pulsoCore 1s infinite alternate;
+}
+
+/* Brazos */
+.robot-tachador .arms {
+  width: 120px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -20px;
+}
+.robot-tachador .arms .arm {
+  width: 20px;
+  height: 60px;
+  background: #222;
+  border: 1px solid rgb(0, 255, 17);
+  border-radius: 10px;
+  position: relative;
+}
+.robot-tachador .arms .arm .tachador-laser {
+  width: 5px;
+  height: 50px;
+  background: rgb(0, 255, 17);
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  opacity: 0.8;
+  animation: laserMover 0.5s ease infinite alternate;
+}
+
+/* Piernas */
+.robot-tachador .legs {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -10px;
+}
+.robot-tachador .legs .leg {
+  width: 25px;
+  height: 60px;
+  background: #222;
+  border-radius: 8px;
+  border: 1px solid rgb(0, 255, 17);
+}
+
+/* Animaciones */
+@keyframes parpadeo {
+  0%, 50%, 100% { transform: translate(-50%, -50%) scaleY(1); }
+  25%, 75% { transform: translate(-50%, -50%) scaleY(0.1); }
+}
+
+@keyframes pulsoCore {
+  0% { box-shadow: 0 0 5px rgb(0, 255, 17); }
+  100% { box-shadow: 0 0 20px rgb(0, 255, 17); }
+}
+
+@keyframes laserMover {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(15deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+@keyframes vibrar {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-2px) rotate(1deg); }
+}
