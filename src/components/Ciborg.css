@@ -1,0 +1,513 @@
+/* ===== CÍBORG humanoide — V2 proporciones reales ===== */ /* Título descriptivo del bloque */
+.cib .esqueleto{ /* Contenedor principal */
+  position: relative; /* Posiciona a los hijos absolutamente respecto a este contenedor */
+  width: 280px; /* Ancho total del esqueleto en píxeles */
+  height: 620px; /* Alto total del esqueleto en píxeles */
+  margin: 0 auto; /* Centrado horizontal (auto en los lados) */
+  display: block; /* Asegura que actúe como bloque */
+}
+
+/* ========= CABEZA ========= */
+.cib .cabeza{ /* Bloque principal de la cabeza */
+  position:absolute; /* Permite ubicar la cabeza dentro de .esqueleto */
+  top:20px; /* Distancia desde la parte superior del contenedor */
+  left:50%; /* Centro horizontal relativo al contenedor */
+  transform:translateX(-50%); /* Ajusta para centrar exactamente (compensa el 50%) */
+  width:120px; /* Ancho de la cabeza */
+  height:140px; /* Alto de la cabeza */
+  border-radius:60% 60% 46% 46% / 58% 58% 42% 42%; /* Forma elipsoidal orgánica */
+  background: radial-gradient(120% 100% at 50% 20%, #d0d6df 0, #9aa5b4 50%, #2b323c 82%, #14181e 100%); /* Gradiente metálico */
+  border:2px solid #0a0d12; /* Contorno oscuro */
+  box-shadow: inset 0 12px 18px rgba(255,255,255,.25), inset 0 -16px 24px rgba(0,0,0,.6); /* Relieve interno */
+  z-index:5; /* Sobrepone a otras piezas */
+}
+.cib .craneo{ position:absolute; /* Cubre toda la cabeza */ inset:0; /* top/right/bottom/left = 0 */ border-radius:inherit; /* Copia el radio de la cabeza */ }
+
+/* placa en la frente + tornillos */
+.cib .placa-frontal{ /* Placa frontal en la frente */
+  position:absolute; /* Posicionamiento dentro de la cabeza */
+  top:20px; /* Altura desde arriba de la cabeza */
+  left:50%; /* Centrada horizontalmente */
+  transform:translateX(-50%); /* Centrado perfecto */
+  width:64px; /* Ancho de la placa */
+  height:23px; /* Alto de la placa */
+  border-radius:8px; /* Bordes redondeados */
+  background: linear-gradient(180deg,#8f9aaa,#505862 80%); /* Metálico vertical */
+  border:1px solid #0a0d12; /* Borde fino */
+  opacity:.6; /* Semi-transparente */
+}
+.cib .tornillo{ /* Estilo base de tornillos */
+  position:absolute; /* Para ubicarlos con coordenadas */
+  width:10px; /* Diámetro */
+  height:10px; /* Alto igual al ancho: círculo */
+  border-radius:50%; /* Círculo */
+  background: radial-gradient(circle,#cfd6df 0,#7a808c 60%,#1c2128 100%); /* Metal con brillo central */  
+  border:1px solid #0008; /* Contorno suave */
+  
+}
+.cib .tornillo.si{ top:18px; left:22px; } /* superior-izquierda */
+.cib .tornillo.sd{ top:18px; right:22px; } /* superior-derecha */
+.cib .tornillo.ii{ top:36px; left:22px; } /* inferior-izquierda */
+.cib .tornillo.id{ top:36px; right:22px; } /* inferior-derecha */
+
+/* ranuras de frente (opcionales/estéticas) */
+.cib .ranura-frente{ position:absolute; height:2px; left:20px; right:20px; background:rgba(0,0,0,.25); border-radius:2px; }
+.cib .ranura-frente.g1{ top:48px; }
+.cib .ranura-frente.g2{ top:52px; }
+
+/* ceja */
+.cib .cabeza .ceja{
+  position:absolute; /* Se posiciona dentro de la cabeza */
+  top:54px; /* Altura de la ceja */
+  left:12px; /* Separación izquierda */
+  right:12px; /* Separación derecha (ancho flexible) */
+  height:5px; /* Grosor de la ceja */
+  border-radius:50%; /* Curvatura suave */
+  background: linear-gradient(180deg,#1a1f26,#454e5c 60%, #161a20); /* Relieve */
+  box-shadow: 0 6px 12px rgba(0,0,0,.6); /* Sombra inferior */
+  
+}
+
+/* cuencas (huecos) de ojos */
+.cib .cabeza .cuenca{ position:absolute; top:58px; width:26px; height:26px; border-radius:50%; background: radial-gradient(circle, rgba(0,0,0,.5), rgba(0,0,0,0) 70%); filter:blur(1px); }
+.cib .cabeza .cuenca.izq{ left:24px; }
+.cib .cabeza .cuenca.der{ right:24px; }
+
+/* ojos verdes */
+.cib .cabeza .ojo{
+  position:absolute; /* Para colocar cada ojo */
+  top:60px; /* Altura de los ojos */
+  width:20px; /* Ancho del ojo */
+  height:20px; /* Alto del ojo */
+  border-radius:40%; /* Óvalo leve */
+  background: radial-gradient(circle,#fff 0 8%, #deff7a 18%, #00ff51 42%, #3bf801 64%, #030302 100%); /* Iris + brillo */
+  box-shadow: 0 0 6px #95ff00, 0 0 18px #00ff00; /* Glow verde */
+}
+.cib .cabeza .ojo.izq{ left:28px; }
+.cib .cabeza .ojo.der{ right:28px; }
+
+/* nariz / pómulos / laterales / mandíbula / puerto */
+.cib .cabeza .nariz{
+  position:absolute; /* Colocación dentro de la cabeza */
+  top:68px; /* Altura de la nariz */
+  left:50%; /* Centrado horizontal */
+  transform:translateX(-50%); /* Centra el eje X */
+  width:14px; /* Ancho de la nariz */
+  height:32px; /* Alto de la nariz */
+  border-radius:300px 300px 25px 25px; /* Punta redondeada y base más plana */
+  background: linear-gradient(180deg, #cfd6df, #7b8796 60%, #2a313a); /* Volumen */
+  box-shadow: inset 0 -4px 6px rgba(0,0,0,.45); /* Relieve interior */
+}
+.cib .cabeza .mejilla{ position:absolute; top:90px; width:40px; height:36px; background: radial-gradient(circle at 50% 30%, rgba(0,0,0,.35), transparent 70%); filter:blur(3px); }
+.cib .cabeza .mejilla.izq{ left:0; }
+.cib .cabeza .mejilla.der{ right:0; }
+
+.cib .sien{ /* Módulos laterales con LED */
+  position:absolute; /* Posicionamiento */
+  top:70px; /* Altura relativa a la cabeza */
+  width:20px; /* Ancho del módulo */
+  height:36px; /* Alto del módulo */
+  border-radius:10px; /* Bordes redondeados */
+  background:#0c0f14; /* Cuerpo oscuro del módulo */
+  border:1px solid #000; /* Delinea el bloque */
+}
+.cib .sien.izq{ left:-12px; }
+.cib .sien.der{ right:-12px; }
+.cib .sien::after{ /* LED verde animado */
+  content:""; /* Pseudo-elemento visible sin texto */
+  position:absolute; /* Posicionamiento dentro del módulo */
+  top:6px; /* Separación superior */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Corrección de centrado */
+  width:10px; /* Ancho del LED */
+  height:20px; /* Alto del LED */
+  border-radius:5px; /* Esquinas redondeadas */
+  background: radial-gradient(circle,#fff 0,#deff7a 22%, #00ff51 52%, #3bf801 100%); /* Núcleo luminoso verde */
+  box-shadow: 0 0 8px #95ff00, 0 0 18px #00ff00, inset 0 0 5px rgba(255,255,255,.5); /* Glow exterior e interior */
+  animation:pulso-verde 2.2s infinite; /* Pulso animado verde */
+}
+
+.cib .mandibula{ /* Mandíbula inferior */
+  position:absolute; /* Posicionamiento bajo la cabeza */
+  left:50%; /* Centrada */
+  bottom:-6px; /* Se solapa un poco con la cabeza por abajo */
+  transform:translateX(-50%); /* Centrado exacto */
+  width:80px; /* Ancho de la mandíbula */
+  height:32px; /* Alto de la mandíbula */
+  border-radius:0 0 40px 40px; /* Curvatura inferior */
+  background: linear-gradient(180deg, #9aa5b4, #2a313a); /* Metálico */
+  border:2px solid #0a0d12; /* Contorno */
+}
+.cib .puerto-menton{ /* Conector en la barbilla */
+  position:absolute; /* Dentro de la mandíbula */
+  left:50%; /* Centrado */
+  bottom:1px; /* Pegado a la base */
+  transform:translateX(-50%); /* Centrado exacto */
+  width:28px; /* Ancho del puerto */
+  height:13px; /* Alto del puerto */
+  border-radius:0 0 40px 40px; /* Forma curva inferior */
+  background: radial-gradient(circle, #e6ebf2 0, #9aa4b4 60%, #2a313a 100%); /* Volumen del conector */
+  border:2px solid #0a0d12; /* Contorno del conector */
+}
+
+/* ========= TORSO ========= */
+.cib .torso{ /* Contenedor del torso */
+  position:absolute; /* Ubicado bajo la cabeza */
+  top:120px; /* Distancia desde arriba del esqueleto */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Centrado exacto */
+  width:180px; /* Ancho del torso */
+  height:220px; /* Alto del torso */
+}
+.cib .pectoral{ /* Pectorales */
+  position:absolute; /* Se posicionan dentro del torso */
+  top:28px; /* Altura del pectoral */
+  width:64px; /* Ancho del pectoral */
+  height:58px; /* Alto del pectoral */
+  border-radius:50%; /* Forma redonda */
+  background: radial-gradient(130% 130% at 50% 35%, #d6dde8 0, #8b97a6 46%, #2b323c 74%, #14181e 100%); /* Metálico volumétrico */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 10px 16px rgba(255,255,255,.22), inset 0 -14px 18px rgba(0,0,0,.55); /* Relieve interno */
+  z-index:3; /* Por encima del esternón */
+}
+.cib .pectoral.izq{ left:-10px; }
+.cib .pectoral.der{ right:-10px; }
+.cib .pectoral::after{ content:""; position:absolute; inset:8px; border-radius:50%; box-shadow: inset 0 0 0 2px rgba(10,13,18,.55); opacity:.6; }
+.cib .nucleo{ /* Núcleo luminoso en los pectorales */
+  position:absolute; /* Centrado en el pectoral */
+  left:50%; /* Eje X al centro */
+  top:54%; /* Eje Y al 54% */
+  transform:translate(-50%,-50%); /* Centrado exacto */
+  width:10px; /* Diámetro del núcleo */
+  height:10px; /* Igual que ancho */
+  border-radius:50%; /* Círculo */
+  border:2px solid #052300; /* Aro verde oscuro */
+  background: radial-gradient(circle,#fff 0,#deff7a 22%, #00ff51 52%, #3bf801 100%); /* Brillo verdoso */
+  box-shadow: 0 0 8px #95ff00, 0 0 18px #00ff00, inset 0 0 5px rgba(255,255,255,.5); /* Glow + brillo interno */
+  animation:pulso-verde 2.2s infinite; /* Pulso del núcleo */
+}
+
+.cib .esternon{ /* Placa central del pecho */
+  position:absolute; /* Dentro del torso */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Ajuste fino */
+  top:40px; /* Altura del esternón */
+  width:144px; /* Ancho */
+  height:100px; /* Alto */
+  border-radius:28px; /* Esquinas suaves */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal con volumen */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 8px 12px rgba(255,255,255,.22), inset 0 -14px 20px rgba(0,0,0,.6); /* Relieve */
+}
+.cib .esternon::after{ /* Franja vertical oscura */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Posicionado dentro del esternón */
+  left:50%; /* Centrado */
+  top:12px; /* Distancia desde arriba */
+  transform:translateX(-50%); /* Centrado exacto */
+  width:70px; /* Ancho de la franja */
+  height:100px; /* Alto de la franja */
+  border-radius:2px; /* Bordes mínimos */
+  z-index: 2; /* Sobre la placa base */
+  background: linear-gradient(180deg,#0f1218,#2e3642,#0f1218); /* Franja oscura */
+  opacity:.25; /* Sutilidad */
+}
+.cib .placa-frontal-pecho{ /* Panel luminoso central (pecho) */
+  position:absolute; /* Dentro del esternón */
+  top:40px; /* Altura del panel */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Centrado exacto */
+  width:64px; /* Ancho del panel */
+  height:23px; /* Alto del panel */
+  border-radius:8px; /* Bordes redondeados */
+  background: radial-gradient(circle,#fff 0,#deff7a 22%, #00ff51 52%, #3bf801 100%); /* Brillo */
+  box-shadow: 0 0 8px #95ff00, 0 0 18px #00ff00, inset 0 0 5px rgba(255,255,255,.5); /* Glow */
+  animation:pulso-verde 2.2s infinite; /* Pulso */
+}
+
+.cib .abdomen{ /* Placa del abdomen */
+  position:absolute; /* Dentro del torso */
+  top:115px; /* Altura del abdomen */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Ajuste fino */
+  width:110px; /* Ancho */
+  height:64px; /* Alto */
+  border-radius:20px; /* Curvatura */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 8px 14px rgba(255,255,255,.18), inset 0 -12px 18px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .rejilla{ position:absolute; left:12px; right:12px; height:7px; border-radius:6px; background: linear-gradient(180deg,#0a0a0a,#2c3340,#0a0a0a); opacity:.55; }
+.cib .rejilla.r1{ top:12px; }
+.cib .rejilla.r2{ bottom:12px; }
+.cib .rejilla.r3{ bottom:28px; }
+
+.cib .pelvis{ /* Placa pélvica */
+  position:absolute; /* Dentro del torso */
+  top:175px; /* Altura */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Ajuste */
+  width:134px; /* Ancho */
+  height:36px; /* Alto */
+  border-radius:16px 16px 20px 20px; /* Curva superior e inferior */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+/* Segunda serie de tornillos (pelvis/abdomen inferior) */
+.cib .tornillo.si2{ top:190px; left:35px; }
+.cib .tornillo.sd2{ top:190px; right:35px; }
+.cib .tornillo.ii2{ top:182px; left:68px; }
+.cib .tornillo.id2{ top:182px; right:68px; }
+
+.cib .torso::after{ /* Terminación inferior del torso */
+  content:""; /* Crea el pseudo-elemento */
+  position:absolute; /* Se coloca dentro del torso */
+  bottom:-18px; /* Bajo el borde inferior */
+  left:50%; /* Centrado */
+  transform:translateX(-50%); /* Ajuste exacto */
+  width:90px; /* Ancho de la placa */
+  height:38px; /* Alto de la placa */
+  border-radius:18px; /* Bordes redondeados */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+
+/* ========= BRAZOS ========= */
+.cib .brazo{ /* Contenedor de cada brazo */
+  position:absolute; /* Se posiciona relativo al torso */
+  top:170px; /* Altura del anclaje del brazo */
+  width:70px; /* Ancho del contenedor */
+  display:flex; /* Columna flex para segmentar el brazo */
+  flex-direction:column; /* Elementos en columna */
+  align-items:center; /* Centro horizontal de piezas del brazo */
+}
+.cib .brazo.izq{ left:-10px; }
+.cib .brazo.der{ right:-10px; }
+
+.cib .brazo-superior{ /* Segmento superior (bíceps/húmero) */
+  width:40px; /* Ancho del segmento */
+  height:80px; /* Alto del segmento */
+  border-radius:50px; /* Forma cilíndrica */
+  position:relative; /* Para pseudo-elementos internos */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .brazo-superior::after{ /* Franja oscura de volumen */
+  content:""; /* Crea el pseudo-elemento */
+  position:absolute; /* Dentro del brazo superior */
+  left:20%; /* Posición horizontal */
+  top:10px; /* Separación superior */
+  bottom:10px; /* Separación inferior */
+  width:25px; /* Ancho de la franja */
+  border-radius:50px; /* Bordes suaves */
+  background: linear-gradient(180deg,#11161c,#2d3440,#11161c); /* Degradado oscuro */
+  opacity:.45; /* Sutil */
+}
+
+.cib .codo{ /* Articulación del codo (disco) */
+  width:35px; /* Diámetro */
+  height:35px; /* Diámetro vertical */
+  border-radius:50%; /* Círculo */
+  position:relative; /* Para adornos internos */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .codo::after{ content:""; position:absolute; inset:8px; border-radius:50%; box-shadow: inset 0 0 0 2px rgba(10,13,18,.6); opacity:.6; }
+.cib .nucleo-brazo{ /* Punto luminoso en el codo */
+  position:absolute; /* Centrado dentro del codo */
+  left:50%; /* Centro X */
+  top:52%; /* Centro Y */
+  transform:translate(-50%,-50%); /* Centrado exacto */
+  width:5px; /* Tamaño del núcleo */
+  height:5px; /* Igual que ancho */
+  border-radius:50%; /* Círculo */
+  border:2px solid #052300; /* Aro */
+  background: radial-gradient(circle,#fff 0,#deff7a 22%, #00ff51 52%, #3bf801 100%); /* Brillo */
+  box-shadow: 0 0 8px #95ff00, 0 0 18px #00ff00, inset 0 0 5px rgba(255,255,255,.5); /* Glow */
+  animation:pulso-verde 2.2s infinite; /* Pulso */
+}
+
+.cib .antebrazo{ /* Segmento del antebrazo */
+  width:25px; /* Ancho */
+  height:80px; /* Alto */
+  border-radius:15px; /* Curvatura */
+  position:relative; /* Para pseudo-elementos */
+  overflow:hidden; /* Oculta brillos que se salgan */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .antebrazo::after{ /* Franja oscura superior */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Dentro del antebrazo */
+  left:-10px; /* Empieza fuera para degradar */
+  right:-10px; /* Termina fuera para degradar */
+  top:0; /* Pegado arriba */
+  height:50px; /* Alto de la franja */
+  background: linear-gradient(180deg,#0a0a0a,#2c3340,#0a0a0a); /* Degradado */
+  opacity:.55; /* Sutil */
+}
+.cib .antebrazo::before{ /* Remache inferior */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Dentro del antebrazo */
+  left:50%; /* Centrado */
+  bottom:10px; /* Separación inferior */
+  transform:translateX(-50%); /* Ajuste exacto */
+  width:8px; /* Diámetro */
+  height:8px; /* Diámetro */
+  border-radius:50%; /* Círculo */
+  border:1px solid #0008; /* Contorno */
+  background: radial-gradient(circle,#e8edf4 0,#808896 60%,#232a34 100%); /* Metal */
+}
+
+.cib .mano{ /* Mano plana */
+  width:35px; /* Ancho */
+  height:14px; /* Alto */
+  border-radius:12px; /* Curvatura */
+  position:relative; /* Para líneas internas */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .mano::before,
+.cib .mano::after{ /* Dos líneas internas decorativas */
+  content:""; /* Crea la línea */
+  position:absolute; /* Posicionadas dentro de la mano */
+  left:6px; /* Margen izquierdo */
+  right:6px; /* Margen derecho */
+  height:3px; /* Grosor */
+  border-radius:50%; /* Bordes suaves */
+  background:#0c0f14; /* Color oscuro */
+  opacity:.55; /* Sutil */
+}
+.cib .mano::before{ top:4px; }
+.cib .mano::after{ bottom:4px; }
+
+/* ========= PIERNAS ========= */
+.cib .pierna{ /* Contenedor de cada pierna */
+  position:absolute; /* Relativo al torso */
+  top:330px; /* Altura del anclaje de la pierna */
+  width:90px; /* Ancho del contenedor */
+  display:flex; /* Segmentos en columna */
+  flex-direction:column; /* En columna */
+  align-items:center; /* Centro horizontal */
+}
+.cib .pierna.izq{ left:44px; }
+.cib .pierna.der{ right:44px; }
+
+.cib .muslo{ /* Segmento del muslo */
+  width:54px; /* Ancho */
+  height:110px; /* Alto */
+  border-radius:25px; /* Curvatura */
+  position:relative; /* Para la franja interna */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .muslo::after{ /* Franja oscura de volumen */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Dentro del muslo */
+  left:13%; /* Posición horizontal */
+  top:10px; /* Superior */
+  bottom:10px; /* Inferior */
+  width:40px; /* Ancho */
+  border-radius:50px; /* Curvatura */
+  background: linear-gradient(180deg,#11161c,#2d3440,#11161c); /* Gradiente oscuro */
+  opacity:.45; /* Sutil */
+}
+
+.cib .rodilla{ /* Articulación de la rodilla */
+  width:46px; /* Diámetro */
+  height:46px; /* Diámetro */
+  border-radius:50%; /* Círculo */
+  position:relative; /* Para aro interno */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .rodilla::after{ content:""; position:absolute; inset:10px; border-radius:50%; box-shadow: inset 0 0 0 2px rgba(10,13,18,.6); opacity:.6; }
+.cib .nucleo-pierna{ /* Punto luminoso en la rodilla */
+  position:absolute; /* Centrado */
+  left:50%; /* Centro X */
+  top:52%; /* Centro Y */
+  transform:translate(-50%,-50%); /* Centrado exacto */
+  width:5px; /* Tamaño */
+  height:5px; /* Tamaño */
+  border-radius:50%; /* Círculo */
+  border:2px solid #0a2300; /* Aro */
+  background: radial-gradient(circle,#fff 0,#deff7a 22%, #00ff51 52%, #3bf801 100%); /* Brillo */
+  box-shadow: 0 0 8px #95ff00, 0 0 18px #00ff00, inset 0 0 5px rgba(255,255,255,.5); /* Glow */
+  animation:pulso-verde 2.2s infinite; /* Pulso */
+}
+
+.cib .espinilla{ /* Segmento de la espinilla */
+  width:40px; /* Ancho */
+  height:100px; /* Alto */
+  border-radius:20px; /* Curvatura */
+  position:relative; /* Para franjas internas */
+  overflow:hidden; /* Oculta brillos */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .espinilla::after{ /* Franja oscura central */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Dentro de la espinilla */
+  left:50%; /* Centrado */
+  top:0px; /* Arriba */
+  bottom:8px; /* Abajo */
+  width:100%; /* Cubre el ancho */
+  height:70%; /* Altura parcial */
+  transform:translateX(-50%); /* Ajuste exacto */
+  border-radius:2px; /* Bordes leves */
+  background: linear-gradient(180deg,#11161c,#2d3440,#11161c); /* Degradado oscuro */
+  opacity:.45; /* Sutil */
+}
+.cib .espinilla::before{ /* Remache lateral inferior */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Dentro de la espinilla */
+  left:14px; /* Posición X */
+  top:80px; /* Posición Y */
+  height:10px; /* Tamaño */
+  width: 10px; /* Tamaño */
+  border-radius:50%; /* Círculo */
+  background: radial-gradient(circle,#cfd6df 0,#7a808c 60%,#1c2128 100%); /* Metal */
+  border:1px solid #0008; /* Contorno */
+}
+
+.cib .pie{ /* Pie plano */
+  width:60px; /* Ancho */
+  height:22px; /* Alto */
+  border-radius:12px; /* Curvatura */
+  position:relative; /* Para franja interior */
+  background: radial-gradient(120% 100% at 50% 18%, #d6dde8 0, #8c97a6 56%, #2b323c 86%, #14181e 100%); /* Metal */
+  border:2px solid #0a0d12; /* Contorno */
+  box-shadow: inset 0 6px 10px rgba(255,255,255,.18), inset 0 -10px 16px rgba(0,0,0,.55); /* Relieve */
+}
+.cib .pie::after{ /* Franja interior oscura */
+  content:""; /* Pseudo-elemento */
+  position:absolute; /* Dentro del pie */
+  left:6px; /* Margen izquierdo */
+  right:6px; /* Margen derecho */
+  top:6px; /* Separación superior */
+  height:12px; /* Alto de la franja */
+  border-radius:4px; /* Suavidad */
+  background:#0c0f14; /* Oscuro */
+  opacity:.55; /* Sutil */
+}
+
+/* Sombras generales */
+.cib .cabeza, .cib .torso, .cib .hombro, .cib .brazo-superior, .cib .antebrazo, .cib .mano,
+.cib .muslo, .cib .espinilla, .cib .pie, .cib .pecho, .cib .codo, .cib .torso::after{
+  box-shadow: 0 2px 0 rgba(0,0,0,.08), inset 0 -2px 0 rgba(0,0,0,.06); /* Sombra exterior + línea interior */
+}
+
+/* Animación núcleo — verde */
+@keyframes pulso-verde{
+  0%,100%{ filter:drop-shadow(0 0 3px #95ff00); /* Menor glow al inicio y final */ }
+  50%{    filter:drop-shadow(0 0 10px #00ff00); /* Mayor glow a mitad del ciclo */ }
+}

@@ -1,10 +1,11 @@
+// Importamos React y useState para manejar estados
 import React, { useState } from "react";
+// Importamos los estilos principales
 import "./index.css";
 
-
 // Importamos los robots gigantes con animación
-import RobotTachadorMega from "./components/RobotTachador";
-import RobotEliminadorMega from "./components/RobotEliminador";
+import Ciborg from "./components/CiborgMega.jsx";    // Robot tachador (verde)
+import Ciborg1 from "./components/Ciborg1Mega.jsx"; // Robot eliminador (rojo)
 
 function App() {
   // Estado de tareas: cada tarea tiene texto y si está completada
@@ -49,42 +50,68 @@ function App() {
   // Calculamos cuántas tareas pendientes hay
   const tareasPendientes = tareas.filter((t) => !t.completada).length;
 
-  // Función para animar el robot tachador al marcar tarea
+  // === Utilidad: calcula una posición visible para el robot con escala y límites ===
+  function calcularPosRobot(rect, lado = "izq") {
+    const escala = 0.8;                 // misma escala que usamos en el estilo
+    const ancho = 280 * escala;         // ancho real del robot escalado
+    const alto  = 620 * escala;         // alto real del robot escalado
+
+    let left, top;
+
+    if (lado === "izq") {
+      // Tachador (verde): a la izquierda del item
+      left = rect.left - (ancho * 0.60);
+      top  = rect.top  - (alto  * 0.42);
+    } else {
+      // Eliminador (rojo): a la derecha del item
+      left = rect.right - (ancho * 0.40);
+      top  = rect.top   - (alto  * 0.42);
+    }
+
+    // Limita para que el robot nunca se salga de la pantalla
+    const margen = 8;
+    const maxLeft = window.innerWidth  - ancho - margen;
+    const maxTop  = window.innerHeight - alto  - margen;
+
+    left = Math.max(margen, Math.min(left, maxLeft));
+    top  = Math.max(margen, Math.min(top,  maxTop));
+
+    return { left, top };
+  }
+
+  // ===== ANIMACIÓN TACHAR (verde) =====
   const animarTachador = (indice) => {
     const li = document.getElementById(`tarea-${indice}`);
     if (!li) return;
 
-    // Obtenemos posición de la tarea
-    const rect = li.getBoundingClientRect();
-    setPosTachador({ left: rect.left + window.scrollX - 100, top: rect.top + window.scrollY - 300 });
-    setMostrarTachador(true); // Mostramos el robot
+    const rect = li.getBoundingClientRect();        // posición del elemento
+    const pos = calcularPosRobot(rect, "izq");      // calcula la posición ideal
+    setPosTachador(pos);                            // guardamos coordenadas
+    setMostrarTachador(true);                       // mostramos el robot
 
-    // Después de la animación, marcamos la tarea como completada y ocultamos el robot
     setTimeout(() => {
-      alternarCompletada(indice);
-      setMostrarTachador(false);
+      alternarCompletada(indice);                   // tachamos la tarea
+      setMostrarTachador(false);                    // ocultamos el robot
     }, 600);
   };
 
-  // Función para animar el robot eliminador al borrar tarea
+  // ===== ANIMACIÓN ELIMINAR (rojo) =====
   const animarEliminador = (indice) => {
     const li = document.getElementById(`tarea-${indice}`);
     if (!li) return;
 
-    // Obtenemos posición de la tarea
-    const rect = li.getBoundingClientRect();
-    setPosEliminador({ left: rect.left + window.scrollX - 150, top: rect.top + window.scrollY - 300 });
-    setMostrarEliminador(true); // Mostramos el robot
+    const rect = li.getBoundingClientRect();        // posición del elemento
+    const pos = calcularPosRobot(rect, "der");      // calcula la posición ideal
+    setPosEliminador(pos);                          // guardamos coordenadas
+    setMostrarEliminador(true);                     // mostramos el robot
 
-    // Después de la animación, eliminamos la tarea y ocultamos el robot
     setTimeout(() => {
-      eliminarTarea(indice);
-      setMostrarEliminador(false);
+      eliminarTarea(indice);                        // eliminamos la tarea
+      setMostrarEliminador(false);                  // ocultamos el robot
     }, 800);
   };
 
   return (
-    
     <div className="contenedor-principal">
       {/* Libreta holográfica */}
       <div className="libreta-holografica">
@@ -145,29 +172,36 @@ function App() {
         </ul>
       </div>
 
-      {/* Robot tachador */}
+      {/* Robot tachador (verde) */}
       {mostrarTachador && posTachador && (
-      <RobotTachadorMega
-        style={{
-          position: "absolute",
-          left: 250, // a la izquierda
-          top: 250
-        }}
-      />
-    )}
+        <Ciborg
+          style={{
+            position: "fixed",
+            top: posTachador.top,
+            left:250,
+            transform: "scale(0.8)",
+            transformOrigin: "top left",
+            pointerEvents: "none",
+            zIndex: 1000,
+          }}
+        />
+      )}
 
-    {mostrarEliminador && posEliminador && (
-      <RobotEliminadorMega
-        style={{
-          position: "absolute",
-          right: 250, // a la derecha
-          top: 250
-        }}
-      />
-    )}
-
+      {/* Robot eliminador (rojo) */}
+      {mostrarEliminador && posEliminador && (
+        <Ciborg1
+          style={{
+            position: "fixed",
+            left:250,
+            top: posEliminador.top,
+            transform: "scale(0.8)",
+            transformOrigin: "top left",
+            pointerEvents: "none",
+            zIndex: 1000,
+          }}
+        />
+      )}
     </div>
-    
   );
 }
 
