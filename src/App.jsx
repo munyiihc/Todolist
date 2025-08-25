@@ -178,7 +178,6 @@ function App() {
           style={{
             position: "fixed",
             top: posTachador.top,
-            left:250,
             transform: "scale(0.8)",
             transformOrigin: "top left",
             pointerEvents: "none",
@@ -192,7 +191,6 @@ function App() {
         <Ciborg1
           style={{
             position: "fixed",
-            left:250,
             top: posEliminador.top,
             transform: "scale(0.8)",
             transformOrigin: "top left",
